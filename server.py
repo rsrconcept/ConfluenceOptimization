@@ -1,4 +1,4 @@
-"""Start the Knowledge Agent web app, or check the Confluence connection.
+"""Start Rabo NextGen Confluence (web app), or check the Confluence connection.
 
     python server.py           start on http://localhost:8000
     python server.py --check   test the Confluence connection and exit
@@ -36,5 +36,5 @@ async def check() -> int:
 if __name__ == "__main__":
     if "--check" in sys.argv:
         sys.exit(asyncio.run(check()))
-    print(f"\n  Knowledge Agent running: open http://localhost:{settings.port}  (Ctrl+C to stop)\n")
+    print(f"\n  Rabo NextGen Confluence running: open http://localhost:{settings.port}  (Ctrl+C to stop)\n")
     uvicorn.run("app.web:app", host="127.0.0.1", port=settings.port, log_level="warning")
